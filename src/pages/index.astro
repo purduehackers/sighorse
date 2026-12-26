@@ -82,9 +82,28 @@ const scatterSet4 = scatterSet1.slice(0, 21);
 const allScatters = [...scatterSet1, ...scatterSet2, ...scatterSet3, ...scatterSet4];
 ---
 
-<BaseLayout title="SIGHORSE: The Special Interest Group in HORSEing around">
+<BaseLayout title="SIGHORSE 2025 🦓 | The Purdue Hackers project journal">
+  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Book",
+    "@id": "https://sig.horse/#journal",
+    name: "SIGHORSE 2025",
+    url: "https://sig.horse/",
+    image: "https://sig.horse/2025-postlaunch/cover.webp",
+    publisher: {
+      "@type": "Organization",
+      "@id": "https://www.purduehackers.com/#organization",
+      name: "Purdue Hackers",
+      url: "https://www.purduehackers.com/",
+    },
+    encoding: {
+      "@type": "MediaObject",
+      encodingFormat: "application/pdf",
+      contentUrl: "https://sig.horse/2025-postlaunch/book.pdf",
+    },
+  })} />
   <!-- Scattered background grid -->
-  <div class="scattered-bg">
+  <div class="scattered-bg" aria-hidden="true">
     {allScatters.map((item) => (
       <Image src={item.src} class={`scatter ${item.variant}`} alt={item.alt} />
     ))}
@@ -94,11 +113,11 @@ const allScatters = [...scatterSet1, ...scatterSet2, ...scatterSet3, ...scatterS
   <div class="dim-layer"></div>
 
   <!-- Content wrapper -->
-  <div class="spread-wrapper">
+  <main class="spread-wrapper">
     <!-- Title Page -->
     <section class="page-card">
       <header>
-        <div><a href="https://purduehackers.com" style="color: #0066cc;">Purdue Hackers</a></div>
+        <div><a href="https://www.purduehackers.com/" style="color: #0066cc;">Purdue Hackers</a></div>
         <br />
         <div class="indent-1">presents</div>
         <br />
@@ -109,9 +128,9 @@ const allScatters = [...scatterSet1, ...scatterSet2, ...scatterSet3, ...scatterS
       </header>
 
       <div class="title-group">
-        <div class="title">SIGHORSE 2025 🦓</div>
+        <h1 class="title" style="margin: 0; font-weight: normal;">SIGHORSE 2025 🦓</h1>
         <div class="win-btns">
-          <a href="/2025-postlaunch/pages" class="win-btn">
+          <a href="/2025-postlaunch/pages/" class="win-btn">
             <svg class="win-icon" viewBox="0 0 32 32" aria-hidden="true">
               <defs>
                 <linearGradient id="thumb-page" x1="0" y1="0" x2="1" y2="1">
@@ -172,7 +191,7 @@ const allScatters = [...scatterSet1, ...scatterSet2, ...scatterSet3, ...scatterS
         </div>
 
         <br />
-        <div>many authors</div>
+        <div><a href="/2025/" style="color: #064f9b;">Table of contents</a> · 12 articles, many authors</div>
         <br />
         <div style="font-size: 0.85rem;">
           cover art by Cynthia, Amber, and Kart<br />
@@ -186,7 +205,7 @@ const allScatters = [...scatterSet1, ...scatterSet2, ...scatterSet3, ...scatterS
         <br />
         <div>
           first presented on December 6, 2025<br />
-          at <a href="https://spill.purduehackers.com" style="color: #0066cc;">SPILL</a>
+          at <a href="https://spill.purduehackers.com/" style="color: #0066cc;">SPILL</a>
         </div>
       </div>
 
@@ -232,7 +251,7 @@ const allScatters = [...scatterSet1, ...scatterSet2, ...scatterSet3, ...scatterS
 
           <div style="margin-top: 1.5em; font-size: 0.95rem; overflow-wrap: break-word;">
             To register interest in a future printing run, <a href="mailto:phackers@purdue.edu?subject=Please print SIGHORSE again" style="color: #0066cc; word-break: break-all;">email us</a>. <br /><br />
-            <strong><a href="https://purduehackers.com" style="color: #0066cc;">Check out what Purdue Hackers is up to these days!!</a></strong> <br />
+            <strong><a href="https://www.purduehackers.com/" style="color: #0066cc;">Check out what Purdue Hackers is up to these days!!</a></strong> <br />
           </div>
 
           <div class="image-container" style="margin-top: 1.5em;">
@@ -248,5 +267,5 @@ const allScatters = [...scatterSet1, ...scatterSet2, ...scatterSet3, ...scatterS
         </div>
       </footer>
     </section>
-  </div>
+  </main>
 </BaseLayout>
