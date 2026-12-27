@@ -15,7 +15,7 @@ const TOTAL_PAGES = Object.keys(pageModules).length;
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SIGHORSE 2025 page viewer | Purdue Hackers</title>
-  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://sig.horse/2025-postlaunch/pages/">
   <meta name="description" content="Pan across the pages of the 2025 Purdue Hackers journal and zoom in to read each student project.">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -113,17 +113,6 @@ const TOTAL_PAGES = Object.keys(pageModules).length;
       z-index: 50;
     }
 
-    .contents {
-      position: fixed;
-      top: 1.2rem;
-      right: 1.2rem;
-      z-index: 110;
-      padding: 0.65rem 1rem;
-      background: white;
-      color: #064f9b;
-      border: 1px solid #bbb;
-      box-shadow: 0 2px 6px #0002;
-    }
     #btn-back {
       position: fixed;
       top: 1.2rem;
@@ -170,10 +159,8 @@ const TOTAL_PAGES = Object.keys(pageModules).length;
   </style>
 </head>
 <body>
-  <a class="contents" href="/2025/">Table of contents</a>
   <div id="loading">
     <Image id="loading-cover" src={wraparoundCover} width={600} quality={50} loading="eager" alt="SIGHORSE 2025 cover" />
-    <noscript><p>Zooming requires JavaScript. <a href="/2025-postlaunch/book.pdf">Open the PDF</a></p></noscript>
     <div id="loading-bar-outer"><div id="loading-bar"></div></div>
   </div>
 
@@ -218,23 +205,11 @@ const TOTAL_PAGES = Object.keys(pageModules).length;
     var barEl = document.getElementById('loading-bar');
     var loaded = 0;
 
-    // The wraparound cover is tile 0. Printed page n is tile n.
-    function goToPrintedPage() {
-      var match = /^#page-([1-9]\d*)$/.exec(location.hash);
-      if (!match || Number(match[1]) >= TOTAL) return;
-      var page = Number(match[1]);
-      var x = (page % COLUMNS) * (PAGE_W + GAP_X);
-      var y = Math.floor(page / COLUMNS) * (PAGE_H + GAP_Y);
-      viewer.viewport.fitBounds(new OpenSeadragon.Rect(x, y, PAGE_W, PAGE_H), true);
-    }
-
     function onLoad() {
       loaded++;
       var pct = Math.round((loaded / TOTAL) * 100);
       barEl.style.width = pct + '%';
       if (loaded === TOTAL) {
-        goToPrintedPage();
-        window.addEventListener('hashchange', goToPrintedPage);
         setTimeout(function() {
           loadingEl.classList.add('fade-out');
           setTimeout(function() { loadingEl.remove(); }, 700);
